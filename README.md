@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+### ShopHub — Next.js E‑commerce UI Demo
 
-## Getting Started
+A simple, responsive storefront UI built with Next.js App Router. It showcases a home page, product listing, product detail, and a cart with mock data only.
 
-First, run the development server:
+### Tech stack
+- **Framework**: Next.js 15 (App Router, TypeScript)
+- **UI**: Tailwind CSS v4
+- **Icons**: lucide-react
 
+### Prerequisites
+- Node.js 18.18+ (Node 20+ LTS recommended)
+- npm (comes with Node) or your preferred package manager
+
+### Quick start
 ```bash
+# Install dependencies
+npm install
+
+# Start the dev server (Turbopack)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Build for production
+npm run build
+
+# Start production server (after build)
+npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Available scripts
+- `npm run dev`: Start development server with Turbopack
+- `npm run build`: Build the app
+- `npm start`: Start the production server
+- `npm run lint`: Run linting
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### App routes
+- `/` — Home
+- `/products` — Product listing with filters, grid/list view, and pagination UI
+- `/product/1` — Example product details page (dynamic route `product/[id]`)
+- `/cart` — Shopping cart with quantity controls and order summary
 
-## Learn More
+Note: Navigation includes links like `/categories`, `/deals`, etc., which are placeholders and not implemented.
 
-To learn more about Next.js, take a look at the following resources:
+### Project structure (key files)
+- `src/app/layout.tsx` — Root layout with `Navbar` and `Footer`
+- `src/app/page.tsx` — Home
+- `src/app/products/page.tsx` — Product listing
+- `src/app/product/[id]/page.tsx` — Product details (mock)
+- `src/app/cart/page.tsx` — Cart
+- `src/components/Navbar.tsx`, `src/components/Footer.tsx`
+- `src/app/globals.css` — Tailwind CSS setup
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Data and assets
+- The UI uses inline mock data for products; there is no backend or API.
+- Image paths referenced are placeholders; components render emoji/gradients if assets are missing.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
